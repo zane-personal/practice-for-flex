@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox Practice Hub (Pure CSS)</title>
+    <!-- Lucide Icons for beautiful icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* CSS RESET & VARIABLES */
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #1e293b;
+            --border-color: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --color-indigo: #4f46e5;
+            --color-indigo-hover: #4338ca;
+            --color-emerald: #10b981;
+            --color-amber: #f59e0b;
+            --color-rose: #f43f5e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* 1. HEADER SECTION (Flexbox Horizontal Alignment) */
+        .app-header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            background-color: var(--color-indigo);
+            padding: 8px;
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: white;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Navigation Menu using Flexbox */
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: #cbd5e1;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #818cf8;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-btn {
+            background-color: #334155;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toggle-btn:hover {
+            background-color: #475569;
+        }
+
+        .cheat-sheet-btn {
+            background-color: var(--color-indigo);
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+            transition: all 0.2s;
+        }
+
+        .cheat-sheet-btn:hover {
+            background-color: var(--color-indigo-hover);
+            transform: translateY(-1px);
+        }
+
+        /* 2. MAIN BODY CONTAINER (Flex Direction Row) */
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        /* SIDEBAR (Flex Basis, Static Width) */
+        .sidebar {
+            width: 256px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 24px;
+            flex-shrink: 0;
+            display: none; /* Hidden on mobile by default */
+        }
+
+        .sidebar.active {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            z-index: 40;
+            box-shadow: 10px 0 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            background-color: rgba(51, 65, 85, 0.5);
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sidebar-link-active {
+            color: #818cf8;
+            border-color: rgba(99, 102, 241, 0.2);
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .sidebar-divider {
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .info-box {
+            background-color: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-title-indigo { color: #818cf8; font-weight: 700; display: block; }
+        .info-title-amber { color: #f59e0b; font-weight: 700; display: block; }
+
+        /* 3. MAIN CONTENT AREA */
+        .content-area {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+            width: 100%;
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-dot {
+            width: 10px;
+            height: 24px;
+            background-color: var(--color-indigo);
+            border-radius: 9999px;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* 4. FLEX CONTAINERS & STATS CARDS */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        /* Base Stat Card using CSS Flexbox Column */
+        .stat-card {
+            flex: 1 1 220px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), #1e293b);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            padding: 20px;
+            border-radius: 16px;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Gradient Specific Borders & Backgrounds for top cards */
+        .stat-card-indigo { background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), #1e293b); }
+        .stat-card-indigo:hover { border-color: rgba(79, 70, 229, 0.5); }
+        
+        .stat-card-emerald { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), #1e293b); }
+        .stat-card-emerald:hover { border-color: rgba(16, 185, 129, 0.5); }
+
+        .stat-card-amber { background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), #1e293b); }
+        .stat-card-amber:hover { border-color: rgba(245, 158, 11, 0.5); }
+
+        .stat-card-rose { background: linear-gradient(135deg, rgba(244, 63, 94, 0.15), #1e293b); }
+        .stat-card-rose:hover { border-color: rgba(244, 63, 94, 0.5); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .card-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .badge-indigo { background-color: rgba(79, 70, 229, 0.2); color: #818cf8; }
+        .badge-emerald { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .badge-amber { background-color: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .badge-rose { background-color: rgba(244, 63, 94, 0.2); color: #f87171; }
+
+        .card-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+            transition: color 0.2s;
+        }
+        .stat-card:hover .card-value {
+            color: #818cf8;
+        }
+        .stat-card-emerald:hover .card-value { color: #34d399; }
+        .stat-card-amber:hover .card-value { color: #fbbf24; }
+        .stat-card-rose:hover .card-value { color: #f87171; }
+
+        .card-trend {
+            color: #64748b;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trend-up { color: var(--color-emerald); }
+        .trend-down { color: #f87171; }
+
+        /* Secondary Stats Cards Styles (Flexbox Row Alignment) */
+        .stat-card-row {
+            flex: 1 1 220px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+
+        .stat-card-row:hover {
+            border-color: #475569;
+        }
+
+        .card-row-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-row-title {
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-indicator {
+            font-size: 12px;
+            color: var(--color-emerald);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background-color: var(--color-emerald);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .status-warning {
+            font-size: 12px;
+            color: var(--color-amber);
+        }
+
+        .icon-box {
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-box-emerald { background-color: rgba(16, 185, 129, 0.1); color: var(--color-emerald); }
+        .icon-box-amber { background-color: rgba(245, 158, 11, 0.1); color: var(--color-amber); }
+        .icon-box-indigo { background-color: rgba(79, 70, 229, 0.1); color: var(--color-indigo); position: relative; }
+
+        .notification-dot {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--color-rose);
+            border-radius: 9999px;
+            border: 2px solid var(--bg-card);
+        }
+
+        /* Progress Card Style */
+        .stat-card-progress {
+            flex: 1 1 220px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .stat-card-progress:hover {
+            border-color: #475569;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #334155;
+            border-radius: 9999px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--color-indigo);
+            height: 100%;
+            border-radius: 9999px;
+            width: 75%;
+        }
+
+        .progress-desc {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* 5. FOOTER SECTION */
+        .app-footer {
+            background-color: #020617;
+            border-top: 1px solid var(--border-color);
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-link {
+            text-decoration: none;
+            color: #64748b;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: #cbd5e1;
+        }
+
+        /* RESPONSIVE LAYOUT DESIGNS */
+        @media (min-width: 768px) {
+            .app-header {
+                flex-direction: row;
+            }
+
+            .sidebar {
+                display: block;
+            }
+
+            .sidebar.active {
+                position: static;
+                box-shadow: none;
+            }
+
+            .toggle-btn {
+                display: none; /* Hide Sidebar Toggle button on Desktop */
+            }
+
+            .content-area {
+                padding: 32px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .app-footer {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER SECTION (Flexbox Horizontal Alignment) -->
+    <header class="app-header">
+        <div class="brand-section">
+            <div class="brand-icon">
+                <i data-lucide="layout"></i>
+            </div>
+            <div>
+                <h1 class="brand-title">Flexbox Space</h1>
+                <p class="brand-subtitle">Interactive Flexbox Sandbox</p>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu using Flexbox -->
+        <nav class="nav-menu">
+            <a href="#stats-section" class="nav-link"><i data-lucide="bar-chart-2" style="width: 16px; height: 16px;"></i> Stats Cards</a>
+        </nav>
+
+        <div class="header-actions">
+            <button onclick="toggleSidebar()" class="toggle-btn" aria-label="Toggle Sidebar">
+                <i data-lucide="menu"></i>
+            </button>
+            <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" class="cheat-sheet-btn">
+                <i data-lucide="external-link" style="width: 14px; height: 14px;"></i> Flexbox Cheat Sheet
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTAINER (Flex Direction Row) -->
+    <div class="main-wrapper">
+        
+        <!-- SIDEBAR (Flex Basis, Static Width) -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-section">
+                <p class="sidebar-title">Quick Navigation</p>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="#stats-section" class="sidebar-link sidebar-link-active">
+                            <i data-lucide="grid" style="width: 16px; height: 16px;"></i> Dash Cards (Grid-like)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-divider">
+                <p class="sidebar-title">Important Flexbox Rules</p>
+                <div class="info-box">
+                    <div>
+                        <span class="info-title-indigo">1. Display Flex</span>
+                        You must declare display: flex on the parent element.
+                    </div>
+                    <div>
+                        <span class="info-title-amber">2. Flex-Wrap</span>
+                        To wrap multiple cards onto new lines, flex-wrap: wrap is required.
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA (Flex Grow & Scrollable) -->
+        <main class="content-area">
+            
+            <!-- SECTION 1: STATS CARDS (Flexbox wrap with flex-grow) -->
+            <section id="stats-section" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="section-header">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                        <h2 class="section-title">
+                            <span class="section-dot"></span>
+                            Dashboard Overview Cards (8 Cards)
+                        </h2>
+                    </div>
+                    <p class="section-desc">These cards use flex-wrap to distribute evenly across different screen sizes. flex-grow: 1 is applied to fill the viewport space dynamically.</p>
+                </div>
+
+                <!-- FLEX CONTAINER 1 (4 Stats Cards) -->
+                <div class="stats-container">
+                    <!-- Stat Card 1 -->
+                    <div class="stat-card stat-card-indigo">
+                        <div class="card-header">
+                            <span class="card-label">Total Revenue</span>
+                            <span class="badge badge-indigo">+12%</span>
+                        </div>
+                        <h3 class="card-value">$15,240</h3>
+                        <p class="card-trend"><i data-lucide="trending-up" class="trend-up" style="width: 12px; height: 12px;"></i> Increased from last month</p>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div class="stat-card stat-card-emerald">
+                        <div class="card-header">
+                            <span class="card-label">Page Views</span>
+                            <span class="badge badge-emerald">+28%</span>
+                        </div>
+                        <h3 class="card-value">45,102</h3>
+                        <p class="card-trend"><i data-lucide="trending-up" class="trend-up" style="width: 12px; height: 12px;"></i> Daily views are increasing</p>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div class="stat-card stat-card-amber">
+                        <div class="card-header">
+                            <span class="card-label">Sales Rate</span>
+                            <span class="badge badge-amber">-2.4%</span>
+                        </div>
+                        <h3 class="card-value">1,204</h3>
+                        <p class="card-trend"><i data-lucide="trending-down" class="trend-down" style="width: 12px; height: 12px;"></i> Slightly decreased</p>
+                    </div>
+
+                    <!-- Stat Card 4 -->
+                    <div class="stat-card stat-card-rose">
+                        <div class="card-header">
+                            <span class="card-label">New Members</span>
+                            <span class="badge badge-rose">+450</span>
+                        </div>
+                        <h3 class="card-value">8,941</h3>
+                        <p class="card-trend"><i data-lucide="users" class="trend-down" style="width: 12px; height: 12px;"></i> Active members</p>
+                    </div>
+                </div>
+
+                <!-- FLEX CONTAINER 2 (4 Additional Custom Interactive Cards) -->
+                <div class="stats-container" style="margin-top: 8px;">
+                    <!-- Stat Card 5 - Server Status -->
+                    <div class="stat-card-row">
+                        <div class="card-row-info">
+                            <span class="card-row-title">Server Uptime</span>
+                            <h3 class="card-value" style="font-size: 20px; margin: 0;">99.98%</h3>
+                            <span class="status-indicator"><span class="pulse-dot"></span> Active and running</span>
+                        </div>
+                        <div class="icon-box icon-box-emerald">
+                            <i data-lucide="cpu" style="width: 24px; height: 24px;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 6 - Support Tickets -->
+                    <div class="stat-card-row">
+                        <div class="card-row-info">
+                            <span class="card-row-title">Support Tickets</span>
+                            <h3 class="card-value" style="font-size: 20px; margin: 0;">12 Open</h3>
+                            <span class="status-warning">8 pending resolution</span>
+                        </div>
+                        <div class="icon-box icon-box-amber">
+                            <i data-lucide="help-circle" style="width: 24px; height: 24px;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 7 - Delivery Progress -->
+                    <div class="stat-card-progress">
+                        <div class="progress-header">
+                            <span class="card-row-title">Delivery Progress</span>
+                            <span style="font-size: 12px; color: var(--color-indigo); font-weight: 700;">75%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <p class="progress-desc">18 out of 24 deliveries completed today</p>
+                    </div>
+
+                    <!-- Stat Card 8 - Notification Alerts -->
+                    <div class="stat-card-row">
+                        <div class="card-row-info">
+                            <span class="card-row-title">Notifications</span>
+                            <h3 class="card-value" style="font-size: 20px; margin: 0;">4 New Alerts</h3>
+                            <span style="font-size: 12px; color: var(--color-indigo);">Unread notifications today</span>
+                        </div>
+                        <div class="icon-box icon-box-indigo">
+                            <i data-lucide="bell" style="width: 24px; height: 24px;"></i>
+                            <span class="notification-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- FOOTER SECTION (Flexbox space-between) -->
+    <footer class="app-footer">
+        <p>&copy; 2026 Flexbox Practice Hub. Created with ❤️ for Web Devs</p>
+        <div class="footer-links">
+            <span class="footer-link">Privacy Policy</span>
+            <span class="footer-link">Terms of Service</span>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons Rendering Logic & Interactive JS -->
+    <script>
+        // Start Icons
+        lucide.createIcons();
+
+        // Responsive Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
